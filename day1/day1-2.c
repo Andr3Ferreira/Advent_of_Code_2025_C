@@ -19,87 +19,64 @@ int main()
     int sum = 50;
     printf("The dial starts by pointing at %d.\n", sum);
 
+    // While there's another line in the buffer:
     while (fgets(buff, sizeof(buff), fptr) != NULL)
     {
 
+        // Captures the value of each line and converts to integer
         int buff_size = strlen(buff) - 1;
         char *new_buff = buff;
         new_buff++;
         int int_buff = atoi(new_buff);
 
+        // If first char in the buff is "R"
         if (buff[0] == 'R')
         {
             int nSum = sum + int_buff;
-            // printf("R nSum: %d\n", nSum);
+
+            // For each item in the distance between original "sum" and final "nSum":
             for (int i = sum + 1; i <= nSum; i++)
             {
-                printf("i: %d\n", i);
+                // If the item (sum) is == 0, increase counter
                 if (i == 0)
                 {
                     counter++;
-                    // printf("i: %d, ===> COUNTER: %d\n", i, counter);
                 }
+                // If item is exactly divisible by 100 (touching "0"), increase counter
                 else if (i % 100 == 0)
                 {
                     counter++;
                 }
             }
+            // The previous sum becomes the nSum
             sum = nSum;
         }
+        // If first char in the buff is "L"
         else if (buff[0] == 'L')
         {
             int nSum = sum - int_buff;
-            // printf("L nSum: %d\n", nSum);
+
+            // For each item in the distance between original "sum" and final "nSum":
             for (int i = sum - 1; i >= nSum; i--)
             {
-                printf("i: %d\n", i);
+                // If the item (sum) is == 0, increase counter
                 if (i == 0)
                 {
                     counter++;
-                    // printf("i: %d, ===> COUNTER: %d\n", i, counter);
                 }
+                // If item is exactly divisible by 100 (touching "0"), increase counter
                 else if (i % 100 == 0)
                 {
                     counter++;
                 }
             }
+            // The previous sum becomes the nSum
             sum = nSum;
         }
     }
+    // Show us the counter total
     printf("COUNTER TOTAL: %d\n", counter);
+    // Close file and finished program
     fclose(fptr);
     return 0;
-}
-
-int goRight(int num, int sum, int counter)
-{
-
-    int rest = sum % 100;
-    if (rest == 0)
-    {
-        counter++;
-        printf("goRight: int_buff: %d , sum = %d e counter = %d\n", num, rest, counter);
-    }
-    else if (rest > 0)
-    {
-        printf("goRight: int_buff: %d , sum = %d\n", num, rest);
-    }
-    return counter;
-}
-
-int goLeft(int num, int sum, int counter)
-{
-
-    int rest = sum % 100;
-    if (rest == 0)
-    {
-        counter++;
-        printf("goLeft: int_buff: %d , sum = %d e counter = %d\n", num, rest, counter);
-    }
-    else if (rest > 0)
-    {
-        printf("goLeft: int_buff: %d , sum = %d\n", num, rest);
-    }
-
-    return counter;
 }
